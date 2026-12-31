@@ -1,0 +1,18 @@
+FROM ubuntu:24.04
+
+ARG SDK_COMMIT=dfcd88c
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      build-essential binutils clang-18 lld-18 llvm-18 nasm yasm unzip \
+      git ca-certificates python3 nodejs zip && \
+    rm -rf /var/lib/apt/lists/*
+
+ENV PATH=/usr/lib/llvm-18/bin:$PATH
+ENV PS5_PAYLOAD_SDK=/opt/ps5-payload-sdk
+
+RUN git clone https://github.com/ps5-payload-dev/sdk.git /tmp/sdk && \
+    git -C /tmp/sdk checkout --detach "$SDK_COMMIT" && \
+    make -C /tmp/sdk DESTDIR="$PS5_PAYLOAD_SDK" -j"$(nproc)" install && \
+    rm -rf /tmp/sdk
+
+WORKDIR /w
