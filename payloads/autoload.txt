@@ -1,0 +1,9 @@
+# MAREA boot queue. Order matters: kstuff first, everything else behind it.
+# !N waits N ms. Lines starting with # are ignored. @sync is implied.
+kstuff.elf
+!3000
+shadowmountplus.elf
+!500
+webkit-autoloader.elf
+# nanodns.elf
+# ftpsrv.elf
