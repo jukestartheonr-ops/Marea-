@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MAREA chain</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <img src="logo.svg" alt="" width="30" height="30">
+    <div>
+      <h1>MAREA</h1>
+      <p id="fw">detecting firmware…</p>
+    </div>
+    <span id="badge">idle</span>
+  </header>
+
+  <div id="bar"><i></i></div>
+
+  <ol id="steps">
+    <li data-s="fontranges"><span>1</span> WebKit FontRanges UAF</li>
+    <li data-s="arb"><span>2</span> arbitrary R/W</li>
+    <li data-s="krw"><span>3</span> kernel R/W</li>
+    <li data-s="handoff"><span>4</span> loader handoff</li>
+  </ol>
+
+  <pre id="log"></pre>
+
+  <footer>
+    <button id="again">Run again</button>
+    <a href="http://127.0.0.1:8084/">Open payloads</a>
+  </footer>
+</div>
+<script src="boot.fast.min.js"></script>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
