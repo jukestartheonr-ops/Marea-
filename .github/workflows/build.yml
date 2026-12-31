@@ -1,0 +1,61 @@
+name: Build MAREA
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read version
+        id: v
+        run: |
+          V=$(sed -n 's/.*MAREA_VERSION "\(.*\)"/\1/p' include/marea.h)
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          echo "tag=marea-v$V" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build SDK image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile.sdk
+          tags: marea-sdk:ci
+          load: true
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Test
+        run: docker run --rm -v "$PWD:/w" -w /w marea-sdk:ci make test
+
+      - name: Build
+        run: docker run --rm -v "$PWD:/w" -w /w marea-sdk:ci make release
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: marea-${{ steps.v.outputs.version }}
+          path: dist/*.zip*
+
+      - name: Publish release
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ steps.v.outputs.tag }}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "release $TAG already exists, leaving it alone"; exit 0
+          fi
+          NOTES=$(sed -n "/## \[${{ steps.v.outputs.version }}\]/,/^## \[/p" CHANGELOG.md | sed '$d')
+          gh release create "$TAG" dist/*.zip dist/*.sha256 \
+            --title "MAREA ${{ steps.v.outputs.version }}" \
+            --notes "$NOTES"
