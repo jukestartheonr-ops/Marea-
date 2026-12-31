@@ -1,0 +1,30 @@
+name: Bug report
+description: Something failed that isn't a known chain flake
+labels: [bug]
+body:
+  - type: input
+    id: release
+    attributes: {label: Release tag, placeholder: marea-v1.0.0}
+    validations: {required: true}
+  - type: input
+    id: fw
+    attributes: {label: Firmware, placeholder: "14.42"}
+    validations: {required: true}
+  - type: dropdown
+    id: model
+    attributes:
+      label: Console
+      options: [Launch, Slim, Pro]
+    validations: {required: true}
+  - type: textarea
+    id: order
+    attributes: {label: Payload order, description: Contents of autoload.txt}
+    validations: {required: true}
+  - type: textarea
+    id: logs
+    attributes: {label: Logs, description: Payloads → Logs, full text}
+    validations: {required: true}
+  - type: textarea
+    id: steps
+    attributes: {label: Steps to reproduce}
+    validations: {required: true}
