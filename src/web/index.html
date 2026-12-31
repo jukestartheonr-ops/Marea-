@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" data-tab="payloads">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MAREA</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header>
+  <img src="/logo.svg" alt="" width="26" height="26">
+  <div class="id">
+    <strong>MAREA</strong>
+    <span>payload manager · <span id="ver">1.0.0</span></span>
+  </div>
+  <div class="meta">
+    <span id="fw">fw —</span>
+    <span id="state">idle</span>
+  </div>
+</header>
+
+<nav id="tabs">
+  <button data-t="overview">Overview</button>
+  <button data-t="payloads" class="on">Payloads</button>
+  <button data-t="chain">Chain</button>
+  <button data-t="logs">Logs</button>
+  <button data-t="settings">Settings</button>
+</nav>
+
+<main>
+  <section id="p-overview"><p class="dim" id="ov-sum">Loading…</p></section>
+
+  <section id="p-payloads">
+    <div class="bar">
+      <input id="filter" placeholder="Filter payloads…">
+      <button id="install" class="ghost">Install elf</button>
+    </div>
+    <p class="dim small">Boot order · drag to reorder · delays in ms</p>
+    <ul id="list"></ul>
+    <div class="bar">
+      <button id="send" class="primary">Send queue to elfldr</button>
+      <button id="save" class="ghost">Save order</button>
+    </div>
+  </section>
+
+  <section id="p-chain">
+    <p class="dim">WebKit FontRanges → arb R/W → kernel R/W → elfldr handoff.
+    Stage timings and retry policy live here.</p>
+    <pre id="chain-sum" class="mono"></pre>
+  </section>
+
+  <section id="p-logs"><pre id="logs" class="mono"></pre></section>
+
+  <section id="p-settings">
+    <label>elfldr port <input id="s-port" value="9021" size="6"></label>
+    <label>autoload path <input id="s-path" value="/data/marea/autoload.txt"></label>
+    <label class="row"><span>Verify hashes before send</span><input id="s-hash" type="checkbox" checked></label>
+    <label class="row"><span>Loopback bind only</span><input id="s-loop" type="checkbox" checked disabled></label>
+  </section>
+</main>
+
+<footer><pre id="tail" class="mono"></pre></footer>
+<input type="file" id="file" accept=".elf,.bin" hidden>
+<script src="/app.js"></script>
+</body>
+</html>
