@@ -1,0 +1,11 @@
+{
+  "titleId": "MREA00001",
+  "titleName": "MAREA",
+  "version": "01.00",
+  "contentId": "IV0000-MREA00001_00-MAREA00000000000",
+  "category": "gde",
+  "sdkVersion": "03000000",
+  "format": "obs",
+  "applicationCategoryType": 0,
+  "logo": { "icon0": "icon0.png" }
+}
